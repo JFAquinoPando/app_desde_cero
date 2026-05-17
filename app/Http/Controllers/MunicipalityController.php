@@ -12,7 +12,7 @@ class MunicipalityController extends Controller
      */
     public function index()
     {
-        //
+        return response()->json(Municipality::query()->orderBy('name')->get());
     }
 
     /**
@@ -20,7 +20,7 @@ class MunicipalityController extends Controller
      */
     public function create()
     {
-        //
+        abort(404);
     }
 
     /**
@@ -28,7 +28,17 @@ class MunicipalityController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'region_name' => ['nullable', 'string', 'max:255'],
+            'country_code' => ['sometimes', 'string', 'size:2'],
+            'boundary_geojson' => ['nullable', 'string'],
+            'is_active' => ['sometimes', 'boolean'],
+        ]);
+
+        $municipality = Municipality::create($data);
+
+        return response()->json($municipality, 201);
     }
 
     /**
@@ -36,7 +46,7 @@ class MunicipalityController extends Controller
      */
     public function show(Municipality $municipality)
     {
-        //
+        return response()->json($municipality->load('municipalAreas', 'reports'));
     }
 
     /**
@@ -44,7 +54,7 @@ class MunicipalityController extends Controller
      */
     public function edit(Municipality $municipality)
     {
-        //
+        abort(404);
     }
 
     /**
@@ -52,7 +62,17 @@ class MunicipalityController extends Controller
      */
     public function update(Request $request, Municipality $municipality)
     {
-        //
+        $data = $request->validate([
+            'name' => ['sometimes', 'required', 'string', 'max:255'],
+            'region_name' => ['nullable', 'string', 'max:255'],
+            'country_code' => ['sometimes', 'string', 'size:2'],
+            'boundary_geojson' => ['nullable', 'string'],
+            'is_active' => ['sometimes', 'boolean'],
+        ]);
+
+        $municipality->update($data);
+
+        return response()->json($municipality->fresh());
     }
 
     /**
@@ -60,6 +80,8 @@ class MunicipalityController extends Controller
      */
     public function destroy(Municipality $municipality)
     {
-        //
+        $municipality->delete();
+
+        return response()->noContent();
     }
 }

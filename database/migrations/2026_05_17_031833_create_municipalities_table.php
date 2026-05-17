@@ -13,6 +13,11 @@ return new class extends Migration
     {
         Schema::create('municipalities', function (Blueprint $table) {
             $table->id();
+            $table->string('name');
+            $table->string('region_name')->nullable();
+            $table->char('country_code', 2)->default('PY');
+            $table->longText('boundary_geojson')->nullable();
+            $table->boolean('is_active')->default(true);
             $table->timestamps();
         });
     }

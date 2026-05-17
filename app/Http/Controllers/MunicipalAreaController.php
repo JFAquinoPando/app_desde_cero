@@ -12,7 +12,7 @@ class MunicipalAreaController extends Controller
      */
     public function index()
     {
-        //
+        return response()->json(MunicipalArea::query()->with('municipality')->orderBy('name')->get());
     }
 
     /**
@@ -20,7 +20,7 @@ class MunicipalAreaController extends Controller
      */
     public function create()
     {
-        //
+        abort(404);
     }
 
     /**
@@ -28,7 +28,17 @@ class MunicipalAreaController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $data = $request->validate([
+            'municipality_id' => ['required', 'integer', 'exists:municipalities,id'],
+            'name' => ['required', 'string', 'max:255'],
+            'slug' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255'],
+            'is_active' => ['sometimes', 'boolean'],
+        ]);
+
+        $municipalArea = MunicipalArea::create($data);
+
+        return response()->json($municipalArea, 201);
     }
 
     /**
@@ -36,7 +46,7 @@ class MunicipalAreaController extends Controller
      */
     public function show(MunicipalArea $municipalArea)
     {
-        //
+        return response()->json($municipalArea->load('municipality', 'categories', 'reportRoutes'));
     }
 
     /**
@@ -44,7 +54,7 @@ class MunicipalAreaController extends Controller
      */
     public function edit(MunicipalArea $municipalArea)
     {
-        //
+        abort(404);
     }
 
     /**
@@ -52,7 +62,17 @@ class MunicipalAreaController extends Controller
      */
     public function update(Request $request, MunicipalArea $municipalArea)
     {
-        //
+        $data = $request->validate([
+            'municipality_id' => ['sometimes', 'required', 'integer', 'exists:municipalities,id'],
+            'name' => ['sometimes', 'required', 'string', 'max:255'],
+            'slug' => ['sometimes', 'required', 'string', 'max:255'],
+            'email' => ['sometimes', 'required', 'email', 'max:255'],
+            'is_active' => ['sometimes', 'boolean'],
+        ]);
+
+        $municipalArea->update($data);
+
+        return response()->json($municipalArea->fresh());
     }
 
     /**
@@ -60,6 +80,8 @@ class MunicipalAreaController extends Controller
      */
     public function destroy(MunicipalArea $municipalArea)
     {
-        //
+        $municipalArea->delete();
+
+        return response()->noContent();
     }
 }

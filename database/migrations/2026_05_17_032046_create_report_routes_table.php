@@ -13,6 +13,12 @@ return new class extends Migration
     {
         Schema::create('report_routes', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('report_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('municipal_area_id')->nullable()->constrained()->nullOnDelete();
+            $table->string('recipient_email');
+            $table->string('delivery_status')->default('pending');
+            $table->timestamp('sent_at')->nullable();
+            $table->text('error_message')->nullable();
             $table->timestamps();
         });
     }

@@ -13,6 +13,18 @@ return new class extends Migration
     {
         Schema::create('reports', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->nullable()->constrained()->nullOnDelete();
+            $table->foreignId('municipality_id')->nullable()->constrained()->nullOnDelete();
+            $table->foreignId('category_id')->constrained()->restrictOnDelete();
+            $table->string('ticket')->unique();
+            $table->string('status')->default('pending');
+            $table->string('address');
+            $table->decimal('latitude', 10, 7)->nullable();
+            $table->decimal('longitude', 10, 7)->nullable();
+            $table->text('description')->nullable();
+            $table->string('photo_path');
+            $table->timestamp('routed_at')->nullable();
+            $table->timestamp('resolved_at')->nullable();
             $table->timestamps();
         });
     }

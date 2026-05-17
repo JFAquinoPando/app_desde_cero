@@ -151,27 +151,40 @@ Sugerencia de indice unico: `unique(['category_id', 'municipal_area_id'])`.
 
 ## Migraciones que crearia
 
-1. `xxxx_xx_xx_xxxxxx_alter_users_table_for_auth_and_preferences`
-Columnas: `auth_provider`, `provider_id`, `is_guest`, `avatar_url`, `language`, `notifications_enabled`, `dark_mode_enabled`, `last_login_at`.
-Tambien ajustaria `email` a nullable y `password` a nullable si vas a soportar Google, Apple o invitado.
+1. `database/migrations/0001_01_01_000000_create_users_table.php`
+Columnas: `name`, `email`, `password`, `email_verified_at`, `auth_provider`, `provider_id`, `is_guest`, `avatar_url`, `language`, `notifications_enabled`, `dark_mode_enabled`, `last_login_at`, `rememberToken`, `timestamps`.
+Tambien ajusta `email` a nullable y `password` a nullable si vas a soportar Google, Apple o invitado.
 
-2. `xxxx_xx_xx_xxxxxx_create_categories_table`
+2. `database/migrations/2026_05_17_032006_create_categories_table.php`
 Columnas: `id`, `name`, `slug`, `icon`, `color`, `is_active`, `sort_order`, timestamps.
 
-3. `xxxx_xx_xx_xxxxxx_create_municipalities_table`
+3. `database/migrations/2026_05_17_031833_create_municipalities_table.php`
 Columnas: `id`, `name`, `region_name`, `country_code`, `boundary_geojson`, `is_active`, timestamps.
 
-4. `xxxx_xx_xx_xxxxxx_create_municipal_areas_table`
+4. `database/migrations/2026_05_17_032024_create_municipal_areas_table.php`
 Columnas: `id`, `municipality_id`, `name`, `slug`, `email`, `is_active`, timestamps.
 
-5. `xxxx_xx_xx_xxxxxx_create_category_municipal_area_table`
+5. `database/migrations/2026_05_17_032050_create_category_municipal_area_table.php`
 Columnas: `category_id`, `municipal_area_id`.
 
-6. `xxxx_xx_xx_xxxxxx_create_reports_table`
+6. `database/migrations/2026_05_17_032037_create_reports_table.php`
 Columnas: `id`, `user_id`, `municipality_id`, `category_id`, `ticket`, `status`, `address`, `latitude`, `longitude`, `description`, `photo_path`, `routed_at`, `resolved_at`, timestamps.
 
-7. `xxxx_xx_xx_xxxxxx_create_report_routes_table`
+7. `database/migrations/2026_05_17_032046_create_report_routes_table.php`
 Columnas: `id`, `report_id`, `municipal_area_id`, `recipient_email`, `delivery_status`, `sent_at`, `error_message`, timestamps.
+
+## Migraciones que ya estan en `database/migrations/`
+
+1. `database/migrations/0001_01_01_000000_create_users_table.php`
+2. `database/migrations/0001_01_01_000001_create_cache_table.php`
+3. `database/migrations/0001_01_01_000002_create_jobs_table.php`
+4. `database/migrations/2026_05_17_031833_create_municipalities_table.php`
+5. `database/migrations/2026_05_17_032006_create_categories_table.php`
+6. `database/migrations/2026_05_17_032024_create_municipal_areas_table.php`
+7. `database/migrations/2026_05_17_032037_create_reports_table.php`
+8. `database/migrations/2026_05_17_032046_create_report_routes_table.php`
+
+9. `database/migrations/2026_05_17_032050_create_category_municipal_area_table.php`
 
 ## Minimo real para empezar ya
 
@@ -187,3 +200,17 @@ Si quieres arrancar sin sobrearmar el backend, lo minimo util es esto:
 ## Nota practica
 
 Como el formulario actual solo permite una foto, por ahora dejaria `photo_path` dentro de `reports` y no crearia una tabla `report_media` todavia.
+
+Ya quedo limpio. Te paso las credenciales de prueba y, si quieres, luego agrego un GuestSeeder o un AdminSeeder separado.
+Listo.
+Seeder agregado:
+- database/seeders/UserSeeder.php
+Credenciales de prueba:
+- admin@demo.gov.py / Password123!
+- inspector@demo.gov.py / Password123!
+- ciudadano@demo.com / Password123!
+Tambien queda ejecutandose desde DatabaseSeeder.php.
+Si quieres, el siguiente paso puede ser:
+1. crear un seeder de denuncias de ejemplo
+2. agregar roles/permisos
+3. o armar un login API simple para usar estas credenciales

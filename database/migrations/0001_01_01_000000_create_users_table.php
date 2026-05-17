@@ -20,7 +20,7 @@ return new class extends Migration
             $table->string("auth_provider")->default("email");
             $table->string("provider_id")->nullable();
             $table->boolean("is_guest")->default(false);
-            $table->string("avatar")->nullable();
+            $table->string("avatar_url")->nullable();
             $table->string("language")->default("es");
             $table->boolean("notifications_enabled")->default(true);
             $table->boolean("dark_mode_enabled")->default(false);

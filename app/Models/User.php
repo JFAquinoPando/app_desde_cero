@@ -5,6 +5,7 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -22,6 +23,14 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'auth_provider',
+        'provider_id',
+        'is_guest',
+        'avatar_url',
+        'language',
+        'notifications_enabled',
+        'dark_mode_enabled',
+        'last_login_at',
     ];
 
     /**
@@ -44,6 +53,15 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'is_guest' => 'boolean',
+            'notifications_enabled' => 'boolean',
+            'dark_mode_enabled' => 'boolean',
+            'last_login_at' => 'datetime',
         ];
+    }
+
+    public function reports(): HasMany
+    {
+        return $this->hasMany(Report::class);
     }
 }
