@@ -36,7 +36,7 @@ class UserSeeder extends Seeder
             ],
             [
                 'name' => 'Ciudadano Demo',
-                'email' => 'ciudadano@demo.com',
+                'email' => 'ciudadano@demo.gov.py',
                 'password' => 'Password123!',
                 'auth_provider' => 'email',
                 'is_guest' => false,

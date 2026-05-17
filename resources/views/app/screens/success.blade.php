@@ -25,16 +25,16 @@
                     <div class="flex-1"><div class="text-slate-500 text-[10px] tracking-[0.5px]">DETECTED MUNICIPALITY</div><div class="text-slate-900 text-[13px] font-semibold">Asunción / Central</div></div>
                 </div>
                 <div class="border-t border-slate-100"></div>
-                <div class="flex items-start gap-3">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" class="text-slate-400 mt-0.5"><path d="M4 6h16v12H4z" stroke="currentColor" stroke-width="1.8"/><path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-                    <div class="flex-1">
-                        <div class="text-slate-500 text-[10px] tracking-[0.5px]">SENT TO</div>
-                        <div class="text-slate-900 mt-1 space-y-1">
-                            <div class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#34C759]"></span><span class="text-[12px]">denuncias@municipio.gov.py</span></div>
-                            <div class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#34C759]"></span><span class="text-[12px]">limpieza@municipio.gov.py</span></div>
-                        </div>
+            <div class="flex items-start gap-3">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" class="text-slate-400 mt-0.5"><path d="M4 6h16v12H4z" stroke="currentColor" stroke-width="1.8"/><path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                <div class="flex-1">
+                    <div class="text-slate-500 text-[10px] tracking-[0.5px]">SENT TO</div>
+                    <div class="text-slate-900 mt-1 space-y-1" data-success-emails>
+                        <div class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#34C759]"></span><span class="text-[12px]">denuncias@municipio.gov.py</span></div>
+                        <div class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#34C759]"></span><span class="text-[12px]">limpieza@municipio.gov.py</span></div>
                     </div>
                 </div>
+            </div>
             </div>
 
             <div data-ticket-chip class="mt-3 px-2 py-1.5 rounded-lg bg-[#E8F7EE] text-[#1F7A3A] text-center text-[11px]">Ticket #RTB-2026-0184</div>

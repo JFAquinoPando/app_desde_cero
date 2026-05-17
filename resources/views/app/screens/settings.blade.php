@@ -41,7 +41,7 @@
             </div>
         </div>
 
-        <button data-go-screen="onboarding" class="w-full bg-white border border-red-100 rounded-2xl p-3.5 flex items-center justify-center gap-2 text-[#E63946] active:scale-[0.99] transition text-[13px] font-semibold"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M10 17l5-5-5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 12H3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Sign Out</button>
+        <button data-logout-button class="w-full bg-white border border-red-100 rounded-2xl p-3.5 flex items-center justify-center gap-2 text-[#E63946] active:scale-[0.99] transition text-[13px] font-semibold"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M10 17l5-5-5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 12H3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Sign Out</button>
         <div class="text-center text-slate-400 pt-2 text-[10px]">ReportaTuBarrio · v1.0.0</div>
     </div>
 

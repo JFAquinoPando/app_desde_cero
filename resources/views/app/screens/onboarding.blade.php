@@ -7,6 +7,20 @@
         <h1 class="mb-2 text-[28px] font-bold tracking-[-0.5px]">ReportaTuBarrio</h1>
         <p class="text-center text-white/85 text-[14px] px-2">Tu voz transforma tu barrio. Reporta problemas en segundos.</p>
     </div>
+    <div class="px-6 pb-4">
+        <form data-login-form class="space-y-2 rounded-3xl bg-white/12 backdrop-blur border border-white/20 p-4">
+            <div>
+                <label class="block text-[11px] font-semibold tracking-[0.5px] text-white/80 mb-1">EMAIL</label>
+                <input data-login-email type="email" value="admin@demo.gov.py" class="w-full rounded-xl bg-white/95 px-3 py-2.5 text-slate-900 outline-none text-[13px]" autocomplete="email">
+            </div>
+            <div>
+                <label class="block text-[11px] font-semibold tracking-[0.5px] text-white/80 mb-1">PASSWORD</label>
+                <input data-login-password type="password" value="Password123!" class="w-full rounded-xl bg-white/95 px-3 py-2.5 text-slate-900 outline-none text-[13px]" autocomplete="current-password">
+            </div>
+            <button type="submit" class="w-full rounded-xl bg-white text-[#E63946] py-3 font-semibold active:scale-[0.98] transition">Sign In</button>
+            <div data-login-message class="min-h-4 text-[11px] text-white/90"></div>
+        </form>
+    </div>
     <div class="px-6 pb-8 space-y-3">
         <button data-go-screen="map" class="w-full bg-white text-[#E63946] rounded-xl py-3.5 shadow-lg active:scale-[0.98] transition font-semibold">Get Started</button>
         <button data-go-screen="map" class="w-full bg-white/10 backdrop-blur border border-white/30 text-white rounded-xl py-3 flex items-center justify-center gap-2 active:scale-[0.98] transition">

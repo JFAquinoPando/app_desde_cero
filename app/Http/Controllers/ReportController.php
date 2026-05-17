@@ -2,8 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\MunicipalArea;
+use App\Models\ReportRoute;
 use App\Models\Report;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class ReportController extends Controller
@@ -13,7 +17,13 @@ class ReportController extends Controller
      */
     public function index()
     {
-        return response()->json(Report::query()->with(['user', 'category', 'municipality', 'reportRoutes'])->latest()->paginate(20));
+        $query = Report::query()->with(['user', 'category', 'municipality', 'reportRoutes']);
+
+        if ($user = request()->user('sanctum')) {
+            $query->where('user_id', $user->id);
+        }
+
+        return response()->json($query->latest()->paginate(20));
     }
 
     /**
@@ -30,20 +40,54 @@ class ReportController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate([
-            'user_id' => ['nullable', 'integer', 'exists:users,id'],
             'municipality_id' => ['nullable', 'integer', 'exists:municipalities,id'],
             'category_id' => ['required', 'integer', 'exists:categories,id'],
             'address' => ['required', 'string', 'max:255'],
             'latitude' => ['nullable', 'numeric'],
             'longitude' => ['nullable', 'numeric'],
             'description' => ['nullable', 'string'],
-            'photo_path' => ['required', 'string', 'max:2048'],
+            'photo_path' => ['nullable', 'string', 'max:255'],
+            'photo_file' => ['nullable', 'image', 'max:5120'],
         ]);
+
+        if ($request->hasFile('photo_file')) {
+            $data['photo_path'] = $request->file('photo_file')->store('reports', 'public');
+        }
+
+        if (empty($data['photo_path'])) {
+            return response()->json(['message' => 'photo_file or photo_path is required.'], 422);
+        }
+
+        if ($request->user('sanctum')) {
+            $data['user_id'] = $request->user('sanctum')->id;
+        }
 
         $data['ticket'] = 'RTB-' . now()->format('Y') . '-' . Str::padLeft((string) (Report::query()->count() + 1), 4, '0');
         $data['status'] = 'pending';
 
         $report = Report::create($data);
+        Log::info('Report created', ['report_id' => $report->id, 'user_id' => $data['user_id'] ?? null]);
+
+        $municipalAreas = MunicipalArea::query()
+            ->whereHas('categories', fn ($query) => $query->where('categories.id', $data['category_id']))
+            ->when($data['municipality_id'] ?? null, fn ($query, $municipalityId) => $query->where('municipality_id', $municipalityId))
+            ->get();
+
+        foreach ($municipalAreas as $municipalArea) {
+            ReportRoute::create([
+                'report_id' => $report->id,
+                'municipal_area_id' => $municipalArea->id,
+                'recipient_email' => $municipalArea->email,
+                'delivery_status' => 'pending',
+            ]);
+        }
+
+        if ($municipalAreas->isNotEmpty()) {
+            $report->update([
+                'status' => 'sent_to_municipality',
+                'routed_at' => now(),
+            ]);
+        }
 
         return response()->json($report->load(['category', 'municipality', 'user']), 201);
     }

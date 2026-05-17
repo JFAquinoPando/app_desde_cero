@@ -5,6 +5,7 @@
     <div
         data-report-app
         data-screen="onboarding"
+        data-google-maps-key="{{ config('services.google.maps_key') }}"
         class="relative w-full min-h-screen overflow-hidden bg-white"
     >
         @include('app.screens.onboarding')
